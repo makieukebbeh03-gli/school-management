@@ -1,3 +1,5 @@
+import studentRoutes from './routes/student.routes.js';
+import errorHandler from './middlewares/errorHandler.js';
 import userRoutes from './routes/user.routes.js';
 import express from 'express';
 import cors from 'cors';
@@ -10,4 +12,6 @@ app.use(express.json());
 
 app.get('/', (req, res) => res.json({ message: 'School API running' }));
 app.use('/api/users', userRoutes);
+app.use('/api/students', studentRoutes);
+app.use(errorHandler);
 export default app;
