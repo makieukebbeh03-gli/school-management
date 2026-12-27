@@ -1,3 +1,4 @@
+import gradeRoutes from './routes/grade.routes.js';
 import classRoutes from './routes/class.routes.js';
 import studentRoutes from './routes/student.routes.js';
 import errorHandler from './middlewares/errorHandler.js';
@@ -15,5 +16,6 @@ app.get('/', (req, res) => res.json({ message: 'School API running' }));
 app.use('/api/users', userRoutes);
 app.use('/api/students', studentRoutes);
 app.use('/api/classes', classRoutes);
+app.use('/api/grades', gradeRoutes);
 app.use(errorHandler);
 export default app;
